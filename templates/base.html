@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CRUD MVC{% endblock %} · IAWARE</title>
+  <style>
+    :root{--bg:#0f1a14;--card:#14261c;--txt:#f8fafc;--muted:#a3b8ad;--accent:#34d399;--line:rgba(255,255,255,.1)}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5;padding:2rem 1rem}
+    .wrap{max-width:880px;margin:0 auto}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:.75rem}
+    a{color:var(--accent)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.25rem}
+    table{width:100%;border-collapse:collapse;font-size:.9rem}
+    th,td{padding:.55rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+    th{color:var(--muted);font-size:.75rem;text-transform:uppercase}
+    .btn{display:inline-block;padding:.45rem .85rem;border-radius:8px;border:1px solid var(--accent);color:var(--txt);text-decoration:none;background:rgba(52,211,153,.12);font-size:.85rem}
+    .btn.danger{border-color:#f87171;background:rgba(248,113,113,.12)}
+    .input{width:100%;padding:.5rem;border-radius:8px;border:1px solid var(--line);background:#0a1210;color:var(--txt);margin-top:.25rem}
+    label{display:block;margin-top:.75rem;color:var(--muted);font-size:.85rem}
+    .actions{margin-top:1rem;display:flex;gap:.5rem}
+    .msg{padding:.5rem .75rem;border-radius:8px;background:rgba(52,211,153,.1);margin-bottom:1rem;font-size:.85rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <strong>IAWARE</strong> · Django CRUD MVC
+        <div style="font-size:.8rem;color:var(--muted)">TP Programmation Web · Projet expertise option B</div>
+      </div>
+      <a class="btn" href="{% url 'resource_list' %}">Liste</a>
+    </header>
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Supprimer{% endblock %}
+{% block content %}
+<div class="card">
+  <h1 style="font-size:1.25rem;margin-bottom:.75rem">Supprimer « {{ resource.name }} » ?</h1>
+  <p style="color:var(--muted);margin-bottom:1rem">Action DELETE — confirmation requise.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="actions">
+      <button type="submit" class="btn danger">Confirmer la suppression</button>
+      <a class="btn" href="{% url 'resource_list' %}">Annuler</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
